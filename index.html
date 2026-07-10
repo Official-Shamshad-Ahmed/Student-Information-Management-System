@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC College EDRP Portal</title>
+    <link href="style.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="db.js" defer></script>
+    <script src="page-logic.js" defer></script>
+</head>
+
+<body>
+
+    <div id="loader-screen" class="page-view active-view">
+        <div class="spinner"></div>
+        <h2>Loading ABC EDRP...</h2>
+    </div>
+
+    <div id="landing-page" class="page-view">
+        <header class="welcome-header">
+            <h1>Welcome to ABC College EDRP</h1>
+            <p>Your unified gateway to campus academics and administration.</p>
+        </header>
+
+        <main class="role-container">
+            <div class="role-card">
+                <div class="icon">🎓</div>
+                <h2>Are you a Student?</h2>
+                <p>Access your reports, track class attendance, and view grades.</p>
+                <button class="btn btn-primary" onclick="showLogin('student')">Student Login</button>
+            </div>
+
+            <div class="role-card">
+                <div class="icon">💼</div>
+                <h2>Are you Faculty?</h2>
+                <p>Manage student rosters, mark daily attendance, and upload grades.</p>
+                <button class="btn btn-secondary" onclick="showLogin('faculty')">Faculty Login</button>
+            </div>
+        </main>
+
+        <footer class="landing-footer">
+            Contact Support: 8085893874 | © 2026 ABC College
+        </footer>
+    </div>
+
+    <div id="login-page" class="page-view">
+        <div class="login-card">
+            <button class="back-btn" onclick="showLanding()">← Back</button>
+            <h2 id="login-title">Portal Login</h2>
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="name@college.edu">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required placeholder="••••••••">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-submit">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- STUDENT DASHBOARD VIEW -->
+    <div id="student-dashboard" class="page-view">
+        <nav class="portal-nav">
+            <h2>ABC Portal [Student Mode]</h2>
+            <button class="btn btn-logout" onclick="logout()">Logout</button>
+        </nav>
+
+        <div class="profile-container">
+            <img src="" id="student-img" alt="Student Profile Picture">
+            <div class="profile-details">
+                <h1 id="student-name-display">Loading Name...</h1>
+                <p class="role-badge">Student Account</p>
+            </div>
+        </div>
+
+        <!-- NEW: Clean Biodata Interface Display Grid -->
+        <div class="student-biodata-grid">
+            <div class="biodata-card">
+                <strong>Branch</strong>
+                <span id="student-branch-display">Loading...</span>
+            </div>
+            <div class="biodata-card">
+                <strong>Semester</strong>
+                <span id="student-sem-display">Loading...</span>
+            </div>
+            <div class="biodata-card">
+                <strong>Course Assigned</strong>
+                <span id="student-course-display">Loading...</span>
+            </div>
+            <div class="biodata-card">
+                <strong>Attendance Mode</strong>
+                <span id="student-type-display">Loading...</span>
+            </div>
+            <div class="biodata-card">
+                <strong>Phone Contact</strong>
+                <span id="student-phone-display">Loading...</span>
+            </div>
+            <div class="biodata-card">
+                <strong>Residential Address</strong>
+                <span id="student-address-display">Loading...</span>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <h3 style="color:#2e7d32; margin-bottom:10px;">✅ Student Login Successful!</h3>
+            <p>Welcome back: <strong id="student-email"></strong></p>
+        </div>
+    </div>
+
+    <!-- FACULTY DASHBOARD VIEW -->
+    <div id="faculty-dashboard" class="page-view">
+        <nav class="portal-nav" style="background-color: #2e7d32;">
+            <h2>ABC Portal [Faculty Mode]</h2>
+            <button class="btn btn-logout" onclick="logout()">Logout</button>
+        </nav>
+        <div class="dashboard-content">
+            <h1 id="faculty-name-display" style="margin-bottom:15px; color:#1b5e20;">Loading Name...</h1>
+            <h3 style="color:#2e7d32; margin-bottom:10px;">✅ Faculty Login Successful!</h3>
+            <p>Welcome back, Professor: <strong id="faculty-email"></strong></p>
+        </div>
+    </div>
+
+</body>
+</html>

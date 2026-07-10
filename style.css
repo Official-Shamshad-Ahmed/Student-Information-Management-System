@@ -1,0 +1,283 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* --- SPA VIEW CONFIGURATION --- */
+.page-view {
+    display: none; /* Everything hidden by default */
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+}
+
+/* Only display the view with this active class modifier */
+.page-view.active-view {
+    display: flex;
+}
+
+/* --- SCREEN 1: LOADER STYLES --- */
+#loader-screen {
+    background-color: #ffffff;
+    justify-content: center;
+    gap: 20px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #e0e0e0;
+    border-top: 6px solid #3a60ec;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- SCREEN 2: LANDING & ROLE CARD STYLES --- */
+#landing-page {
+    justify-content: space-between;
+    padding: 40px 20px;
+}
+
+.welcome-header {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.welcome-header h1 {
+    font-size: 2.5rem;
+    color: #1a237e;
+    margin-bottom: 10px;
+}
+
+.role-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    width: 100%;
+    margin: auto 0;
+}
+
+.role-card {
+    background: white;
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+    transition: transform 0.2s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+}
+
+.role-card .icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.role-card h2 {
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.role-card p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* --- INTERACTIVE BUTTONS --- */
+.btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.btn-primary { background-color: #3a60ec; color: white; }
+.btn-primary:hover { background-color: #2547c4; }
+
+.btn-secondary { background-color: #2e7d32; color: white; }
+.btn-secondary:hover { background-color: #1b5e20; }
+
+.btn-submit { background-color: #111; color: white; margin-top: 15px; }
+
+.btn-logout { background-color: #d32f2f; color: white; width: auto; padding: 8px 16px; }
+
+/* --- SCREEN 3: LOGIN CARD STYLES --- */
+#login-page {
+    justify-content: center;
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 0.9rem;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.login-card h2 {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.form-group input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+/* --- DASHBOARDS LAYOUT CONFIGURATION --- */
+.portal-nav {
+    width: 100%;
+    background-color: #1a237e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    position: relative;
+}
+
+/* Container holding image and name side by side */
+.profile-container {
+    display: flex;
+    align-items: center; 
+    gap: 24px;          
+    padding: 30px 40px 10px 40px; 
+    width: 100%;
+}
+
+/* Crisp square profile image */
+#student-img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover; 
+    border-radius: 8px; 
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+}
+
+/* Typography styles for the student's name text */
+#student-name-display {
+    font-size: 28px;
+    color: #1a237e; 
+    margin: 0 0 4px 0;
+    font-weight: 700;
+}
+
+/* Small gray role subtitle underneath the name */
+.role-badge {
+    font-size: 14px;
+    color: #666666;
+    margin: 0;
+}
+
+/* --- NEW: BIODATA GRID DISPLAY SYSTEM --- */
+.student-biodata-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 20px 40px;
+    width: 100%;
+}
+
+.biodata-card {
+    background: white;
+    padding: 16px;
+    border-radius: 6px;
+    border-left: 4px solid #1a237e;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.biodata-card strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #1a237e;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.biodata-card span {
+    font-size: 15px;
+    color: #333;
+    font-weight: 500;
+}
+
+.dashboard-content {
+    padding: 20px 40px;
+    width: 100%;
+    text-align: left;
+}
+
+.landing-footer {
+    color: #888;
+    font-size: 0.85rem;
+    text-align: center;
+    width: 100%;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    width: 100%;
+}
