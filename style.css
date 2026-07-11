@@ -11,9 +11,9 @@ body {
     min-height: 100vh;
 }
 
-/* --- SPA VIEW CONFIGURATION --- */
+
 .page-view {
-    display: none; /* Everything hidden by default */
+    display: none; 
     min-height: 100vh;
     flex-direction: column;
     justify-content: flex-start;
@@ -21,12 +21,12 @@ body {
     width: 100%;
 }
 
-/* Only display the view with this active class modifier */
+
 .page-view.active-view {
     display: flex;
 }
 
-/* --- SCREEN 1: LOADER STYLES --- */
+
 #loader-screen {
     background-color: #ffffff;
     justify-content: center;
@@ -47,7 +47,7 @@ body {
     100% { transform: rotate(360deg); }
 }
 
-/* --- SCREEN 2: LANDING & ROLE CARD STYLES --- */
+
 #landing-page {
     justify-content: space-between;
     padding: 40px 20px;
@@ -129,7 +129,7 @@ body {
 
 .btn-logout { background-color: #d32f2f; color: white; width: auto; padding: 8px 16px; }
 
-/* --- SCREEN 3: LOGIN CARD STYLES --- */
+
 #login-page {
     justify-content: center;
 }
@@ -180,7 +180,7 @@ body {
     outline: none;
 }
 
-/* --- DASHBOARDS LAYOUT CONFIGURATION --- */
+
 .portal-nav {
     width: 100%;
     background-color: #1a237e;
@@ -192,7 +192,7 @@ body {
     position: relative;
 }
 
-/* Container holding image and name side by side */
+
 .profile-container {
     display: flex;
     align-items: center; 
@@ -201,7 +201,7 @@ body {
     width: 100%;
 }
 
-/* Crisp square profile image */
+
 #student-img {
     width: 130px;
     height: 130px;
@@ -211,7 +211,7 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
 }
 
-/* Typography styles for the student's name text */
+
 #student-name-display {
     font-size: 28px;
     color: #1a237e; 
@@ -219,14 +219,14 @@ body {
     font-weight: 700;
 }
 
-/* Small gray role subtitle underneath the name */
+
 .role-badge {
     font-size: 14px;
     color: #666666;
     margin: 0;
 }
 
-/* --- NEW: BIODATA GRID DISPLAY SYSTEM --- */
+
 .student-biodata-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
