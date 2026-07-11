@@ -1,16 +1,14 @@
-// Variable tracking what mode the user selected on landing
+
 let selectedRole = "";
 
-// Wait for the HTML elements to load fully before executing setups
 document.addEventListener("DOMContentLoaded", async () => {
-    // 1. Auto-login check on page refresh: Ask Supabase if an active session exists
+    
     const { data: { session } } = await window.supabaseClient.auth.getSession();
 
     setTimeout(async () => {
         if (session) {
             const user = session.user;
 
-            // Fetch role, name, AND grab everything from student_details table instantly!
             const { data, error } = await window.supabaseClient
                 .from('user_roles')
                 .select(`
@@ -30,23 +28,22 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             if (!error && data) {
                 selectedRole = data.role;
-                // Safely route passing along email, name, and nested student details block
+               
                 routeToDashboard(user.email, data.name, data.student_details);
                 return; 
             }
         }
-        // No session found? Show the landing view as normal
+    
         switchView("landing-page");
     }, 1500);
 
-    // 2. Attach login handler
     const authForm = document.getElementById("auth-form");
     if (authForm) {
         authForm.addEventListener("submit", handleLogin);
     }
 });
 
-// Helper function to handle routing UI and mapping data to screen fields
+
 function routeToDashboard(email, fullName, details) {
     if (selectedRole === 'student') {
         document.getElementById("student-email").innerText = email;
@@ -56,7 +53,6 @@ function routeToDashboard(email, fullName, details) {
             nameDisplay.innerText = fullName || "Student User";
         }
 
-        // --- Map Dynamic Student Details Table UI Values ---
         if (details) {
             if (document.getElementById("student-branch-display"))  document.getElementById("student-branch-display").innerText = details.branch || "N/A";
             if (document.getElementById("student-sem-display"))     document.getElementById("student-sem-display").innerText = `Semester ${details.semester}` || "N/A";
@@ -66,13 +62,13 @@ function routeToDashboard(email, fullName, details) {
             if (document.getElementById("student-address-display")) document.getElementById("student-address-display").innerText = details.address || "N/A";
         }
 
-        // Map specific emails to safe filenames
+ 
         let imageName = email === "student#@mail.com" ? "student-hash" : email.split('@')[0];
         const studentImg = document.getElementById("student-img");
         if (studentImg) {
             studentImg.src = `images/${imageName}.png`;
             studentImg.onerror = function () {
-                this.style.display = 'none'; // Clean default action if image doesn't exist
+                this.style.display = 'none'; /
             };
         }
 
@@ -93,7 +89,7 @@ function routeToDashboard(email, fullName, details) {
     }
 }
 
-// Helper function that switches views cleanly
+
 function switchView(viewId) {
     document.querySelectorAll('.page-view').forEach(view => {
         view.classList.remove('active-view');
@@ -105,7 +101,7 @@ function switchView(viewId) {
     }
 }
 
-// Fired when choosing a portal type on the landing page
+
 async function showLogin(role) {
     selectedRole = role;
 
@@ -154,7 +150,7 @@ async function logout() {
     }, 1000);
 }
 
-// Official Login Form Submissions System Engine
+
 async function handleLogin(e) {
     e.preventDefault();
 
@@ -173,7 +169,7 @@ async function handleLogin(e) {
 
         if (authError) throw authError;
 
-        // Fetch role, name, AND grab everything from student_details table relational structure
+    
         const { data: roleData, error: roleError } = await window.supabaseClient
             .from('user_roles')
             .select(`
@@ -199,7 +195,7 @@ async function handleLogin(e) {
             throw new Error(`Access Denied: This account is registered as a ${roleData.role}, not ${selectedRole}.`);
         }
 
-        // Pass authentication metadata down cleanly to initialize dashboard elements
+  
         routeToDashboard(authData.user.email, roleData.name, roleData.student_details);
         e.target.reset();
 
